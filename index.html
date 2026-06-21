@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Father's Day - Chandrakant Warade</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#0f172a;
+    --card:#ffffff;
+    --accent:#ff6b6b;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#000;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Floating Hearts */
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:rgba(255,255,255,0.3);
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("photos/photo1.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.hero h2{
+    font-weight:300;
+    margin-bottom:25px;
+}
+
+.hero p{
+    max-width:600px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.start-btn{
+    background:var(--accent);
+    border:none;
+    color:white;
+    padding:16px 34px;
+    border-radius:50px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* Slides */
+
+.slide{
+    min-height:100vh;
+    position:relative;
+}
+
+.slide img{
+    width:100%;
+    height:100vh;
+    object-fit:cover;
+    display:block;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        rgba(0,0,0,.25),
+        rgba(0,0,0,.6)
+    );
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+
+.caption{
+    font-size:1.5rem;
+    line-height:1.6;
+    max-width:600px;
+}
+
+/* Message */
+
+.message{
+    min-height:100vh;
+    background:#111827;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+}
+
+.message-card{
+    max-width:700px;
+    background:white;
+    color:#222;
+    border-radius:24px;
+    padding:40px;
+    text-align:center;
+    line-height:1.9;
+}
+
+
+
+/* Final */
+
+.final{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    background:
+    linear-gradient(135deg,#1e3a8a,#7c3aed);
+}
+
+.final h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.final p{
+    font-size:1.3rem;
+    line-height:1.8;
+}
+
+.music-control{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:999;
+    background:white;
+    color:black;
+    border:none;
+    border-radius:50%;
+    width:50px;
+    height:50px;
+    cursor:pointer;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.2rem;
+}
+
+.caption{
+    font-size:1.2rem;
+}
+
+.final h1{
+    font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<button class="music-control" onclick="toggleMusic()">
+🎵
+</button>
+
+<audio id="bgMusic" loop>
+    <source src="music/fathers-day.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+
+<h1>Happy Father's Day ❤️</h1>
+
+<h2>Chandrakant Warade</h2>
+
+<p>
+A small collection of memories,
+gratitude and love.
+Thank you for every lesson,
+every sacrifice and every moment.
+</p>
+
+<button class="start-btn" onclick="startExperience()">
+Tap To Begin
+</button>
+
+</section>
+
+<section class="message">
+
+<div class="message-card">
+
+<h2>Dear Dad,</h2>
+
+<br>
+
+<p>
+Thank you for your strength, guidance,
+sacrifices and unconditional love.
+Every achievement in my life carries
+a part of your efforts behind it.
+</p>
+
+<br>
+
+<p>
+Today I celebrate not only the father
+you are, but also the wonderful person
+you have always been.
+</p>
+
+<br>
+
+<p>
+Happy Father's Day ❤️
+</p>
+
+</div>
+
+</section>
+
+<!-- 8 MEMORY SLIDES -->
+
+<section class="slide">
+<img src="https://picsum.photos/1200/2000?random=11">
+<div class="overlay"><div class="caption">The beginning of countless memories.</div></div>
+</section>
+
+<section class="slide">
+<img src="https://picsum.photos/1200/2000?random=12">
+<div class="overlay"><div class="caption">Every journey felt easier because you were there.</div></div>
+</section>
+
+<section class="slide">
+<img src="https://picsum.photos/1200/2000?random=13">
+<div class="overlay"><div class="caption">Your support gave me confidence to dream bigger.</div></div>
+</section>
+
+<section class="slide">
+<img src="https://picsum.photos/1200/2000?random=14">
+<div class="overlay"><div class="caption">Some moments become treasures forever.</div></div>
+</section>
+
+<section class="slide">
+<img src="https://picsum.photos/1200/2000?random=15">
+<div class="overlay"><div class="caption">The lessons you taught still guide me every day.</div></div>
+</section>
+
+<section class="slide">
+<img src="https://picsum.photos/1200/2000?random=16">
+<div class="overlay"><div class="caption">Thank you for every sacrifice made with love.</div></div>
+</section>
+
+<section class="slide">
+<img src="https://picsum.photos/1200/2000?random=17">
+<div class="overlay"><div class="caption">A father, a mentor and a lifelong inspiration.</div></div>
+</section>
+
+<section class="slide">
+<img src="https://picsum.photos/1200/2000?random=18">
+<div class="overlay"><div class="caption">The memories may grow older, but the gratitude only grows stronger.</div></div>
+</section>
+
+<section class="final">
+
+<h1>❤️ Happy Father's Day ❤️</h1>
+
+<p>
+Chandrakant Warade
+</p>
+
+<br>
+
+<p>
+Thank you for everything.<br>
+I am proud to be your son.
+</p>
+
+<br>
+
+<p>
+With Love ❤️
+</p>
+
+</section>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+
+function startExperience(){
+    music.play().catch(()=>{});
+    window.scrollTo({
+        top: window.innerHeight,
+        behavior:"smooth"
+    });
+}
+
+function toggleMusic(){
+
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+}
+
+/* Floating Hearts */
+
+const heartsContainer = document.getElementById("hearts");
+
+for(let i=0;i<25;i++){
+
+    const heart = document.createElement("div");
+
+    heart.className="heart";
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(12+Math.random()*28)+"px";
+    heart.style.animationDuration=(8+Math.random()*12)+"s";
+    heart.style.animationDelay=Math.random()*8+"s";
+
+    heartsContainer.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
